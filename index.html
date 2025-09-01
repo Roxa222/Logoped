@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детский логопед | Коррекция речи у детей | ЗРР, ОНР, алалия</title>
+    <meta name="description" content="Профессиональный детский логопед. Коррекция речи, постановка звуков, лечение ЗРР, ОНР, алалии, дислалии. Индивидуальные и групповые занятия для детей 3-10 лет.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.28/build/spline-viewer.js"></script>
+    <!-- Audio Control Styles -->
+    <style>
+        :root {
+            --accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg: white;
+            --radius: 8px;
+        }
+        
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            background: var(--accent);
+            color: var(--bg);
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 20px;
+            border: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .audio-control:hover {
+            transform: translateY(-2px);
+            box-shadow: rgba(0, 0, 0, 0.4) 0px 6px 25px;
+        }
+        
+        .audio-control.playing {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Control Button -->
+    <button id="audioControl" class="audio-control">
+        🔊 Нажмите для включения звука
+    </button>
+    
+    <!-- Background Audio -->
+    <audio id="backgroundAudio" preload="auto">
+        <source src="./site-audio.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио элемент.
+    </audio>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <img src="logotip.png" alt="Логотип" class="logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#pricing">Цены</a></li>
+                <li><a href="#calculator">Калькулятор</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Главная -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Детский логопед — помощь в развитии речи вашего ребенка</h1>
+                <p class="hero-subtitle">Профессиональная коррекция речи, постановка звуков и лечение речевых нарушений у детей от 3 до 10 лет</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Записаться на консультацию</a>
+                    <a href="#services" class="btn btn-secondary">Задать вопрос</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-placeholder">
+                    <img src="1st.jpeg" alt="Логопед" class="hero-image-animated">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <h2 class="section-title">Почему родители выбирают нас</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon animated-icon">
+                        <div class="graduation-cap-icon">
+                            <div class="cap-base"></div>
+                            <div class="cap-top"></div>
+                            <div class="tassel"></div>
+                        </div>
+                    </div>
+                    <h3>Профессиональный опыт</h3>
+                    <p>Более 10 лет работы с детьми, специализация на коррекции ЗРР, ОНР, алалии и дислалии</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon animated-icon">
+                        <div class="heart-icon">
+                            <div class="heart-left"></div>
+                            <div class="heart-right"></div>
+                        </div>
+                    </div>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Каждому ребенку составляется персональная программа развития с учетом его особенностей</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon animated-icon">
+                        <div class="gamepad-icon">
+                            <div class="gamepad-body"></div>
+                            <div class="gamepad-dpad"></div>
+                            <div class="gamepad-buttons">
+                                <div class="button btn-a"></div>
+                                <div class="button btn-b"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Игровой формат</h3>
+                    <p>Занятия проходят в игровой форме, что делает процесс обучения интересным и эффективным</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon animated-icon">
+                        <div class="chart-icon">
+                            <div class="chart-bars">
+                                <div class="bar bar-1"></div>
+                                <div class="bar bar-2"></div>
+                                <div class="bar bar-3"></div>
+                                <div class="bar bar-4"></div>
+                            </div>
+                            <div class="chart-line"></div>
+                        </div>
+                    </div>
+                    <h3>Быстрые результаты</h3>
+                    <p>Заметные улучшения речи уже через 2-3 месяца регулярных занятий</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Логопедические услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="animated-icon sound-icon">
+                            <div class="sound-waves">
+                                <div class="wave wave-1"></div>
+                                <div class="wave wave-2"></div>
+                                <div class="wave wave-3"></div>
+                            </div>
+                            <div class="speaker">
+                                <div class="speaker-cone"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Постановка звуков</h3>
+                    <p>Коррекция звукопроизношения и развитие артикуляции</p>
+                    <ul class="service-features">
+                        <li>Постановка свистящих звуков</li>
+                        <li>Коррекция шипящих звуков</li>
+                        <li>Работа с сонорными звуками (Р, Л)</li>
+                        <li>Автоматизация в речи</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="animated-icon ear-icon">
+                            <div class="ear-outer"></div>
+                            <div class="ear-inner"></div>
+                            <div class="sound-ripples">
+                                <div class="ripple ripple-1"></div>
+                                <div class="ripple ripple-2"></div>
+                                <div class="ripple ripple-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Развитие фонематического слуха</h3>
+                    <p>Формирование способности различать звуки речи</p>
+                    <ul class="service-features">
+                        <li>Различение звуков на слух</li>
+                        <li>Звуковой анализ слов</li>
+                        <li>Развитие слухового внимания</li>
+                        <li>Подготовка к обучению грамоте</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="animated-icon brain-icon">
+                            <div class="brain-left"></div>
+                            <div class="brain-right"></div>
+                            <div class="neural-activity">
+                                <div class="neuron neuron-1"></div>
+                                <div class="neuron neuron-2"></div>
+                                <div class="neuron neuron-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Коррекция речевых нарушений</h3>
+                    <p>Работа с различными формами речевых расстройств</p>
+                    <ul class="service-features">
+                        <li>ЗРР (задержка речевого развития)</li>
+                        <li>ОНР (общее недоразвитие речи)</li>
+                        <li>Алалия (отсутствие речи)</li>
+                        <li>Дислалия (нарушение звукопроизношения)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены на услуги -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Стоимость занятий</h2>
+            <div class="spline-container">
+                <spline-viewer url="https://prod.spline.design/OsufvS1vlR1ksa-d/scene.splinecode"></spline-viewer>
+            </div>
+        </div>
+    </section>
+
+    <!-- Калькулятор цены -->
+    <section id="calculator" class="calculator">
+        <div class="container">
+            <h2 class="section-title">Калькулятор стоимости занятий</h2>
+            <div class="calculator-wrapper">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label>Тип занятий:</label>
+                        <select id="sessionType">
+                            <option value="individual" data-price="1500">Индивидуальные занятия</option>
+                            <option value="group" data-price="800">Групповые занятия</option>
+                            <option value="diagnostic" data-price="2000">Диагностика</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Количество занятий:</label>
+                        <input type="range" id="sessionsCount" min="1" max="20" value="8">
+                        <span id="sessionsValue">8</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Возрастная группа:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="radio" name="age" value="preschool" data-multiplier="1" checked>
+                                <span class="checkmark"></span>
+                                Дошкольники 3-7 лет
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="radio" name="age" value="school" data-multiplier="1">
+                                <span class="checkmark"></span>
+                                Младшие школьники 7-10 лет
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="radio" name="age" value="adult" data-multiplier="1.3">
+                                <span class="checkmark"></span>
+                                Взрослые (+30%)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Речевые нарушения:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="300" data-disorder="zrr">
+                                <span class="checkmark"></span>
+                                ЗРР (задержка речевого развития)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="400" data-disorder="onr">
+                                <span class="checkmark"></span>
+                                ОНР (общее недоразвитие речи) (+400 ₽ за занятие)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="500" data-disorder="alalia">
+                                <span class="checkmark"></span>
+                                Алалия (+500 ₽ за занятие)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="200" data-disorder="dyslalia">
+                                <span class="checkmark"></span>
+                                Дислалия (+200 ₽ за занятие)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="calculator-result">
+                    <h3>Итоговая стоимость:</h3>
+                    <div class="total-price">
+                        <span id="totalAmount">12,000</span> ₽
+                    </div>
+                    <p class="price-note">*Окончательная стоимость может варьироваться в зависимости от сложности нарушений</p>
+                    <a href="#contact" class="btn btn-primary">Записаться на занятия</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О логопеде -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">О логопеде</h2>
+                    <p>Я — дипломированный логопед-дефектолог с высшим педагогическим образованием и более чем 10-летним опытом работы с детьми. Специализируюсь на коррекции различных речевых нарушений у детей дошкольного и младшего школьного возраста.</p>
+                    <p>Использую современные методики и игровые технологии, что делает занятия интересными и эффективными. Работаю как индивидуально, так и в группах, привлекаю родителей к процессу коррекции.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">300+</div>
+                            <div class="stat-label">Детей помогли</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Лет опыта</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Успешных случаев</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-placeholder">
+                        <img src="2nd.jpeg" alt="О логопеде" class="about-image-animated">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма заполнения -->
+    <section id="form" class="contact-form">
+        <div class="container">
+            <h2 class="section-title">Оставьте Заявку</h2>
+            <form class="form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" required>
+                        <label for="name">Ваше имя</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" required>
+                        <label for="email">Email</label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" required>
+                        <label for="phone">Телефон</label>
+                    </div>
+                    <div class="form-group">
+                        <select id="service" name="service" required>
+                            <option value="">Выберите услугу</option>
+                            <option value="web">Веб-разработка</option>
+                            <option value="mobile">Мобильные приложения</option>
+                            <option value="marketing">Цифровой маркетинг</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <label for="message">Сообщение</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы родителей</h2>
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Наш сын не говорил в 4 года, диагноз ЗРР. После 6 месяцев занятий ребенок начал активно говорить! Огромная благодарность за профессионализм и терпение."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Мария Иванова</h4>
+                            <span>Мама Артема, 5 лет</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Дочка не выговаривала звук Р. Логопед поставила звук за 2 месяца! Занятия проходили в игровой форме, ребенок ходил с удовольствием."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Анна Петрова</h4>
+                            <span>Мама Софии, 6 лет</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"У сына была алалия. Думали, что никогда не заговорит нормально. Сейчас ему 7 лет, и он догнал сверстников! Спасибо за чудо!"</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Елена Смирнова</h4>
+                            <span>Мама Максима, 7 лет</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>В каком возрасте нужно обращаться к логопеду?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Первичную консультацию можно провести уже в 2-3 года. Активные занятия обычно начинаются с 3-4 лет. Если ребенок не говорит к 3 годам или имеет серьезные нарушения речи, обращаться нужно немедленно.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Сколько времени занимает коррекция речи?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Сроки зависят от диагноза и индивидуальных особенностей ребенка. Постановка одного звука — 1-3 месяца, коррекция ЗРР — 6-12 месяцев, работа с ОНР и алалией — от 1 года и более.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Нужно ли участие родителей в занятиях?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, участие родителей крайне важно! Домашние задания и закрепление материала дома ускоряют процесс коррекции в 2-3 раза. Я обучаю родителей необходимым упражнениям.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Какие документы нужны для занятий?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Для занятий желательно иметь заключение невролога, ЛОРа и психолога. Если есть справка от логопеда из поликлиники — отлично. Но можно начать и без документов, проведя собственную диагностику.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕО текст -->
+    <section id="seo" class="seo-text">
+        <div class="container">
+            <div class="seo-content">
+                <h2>Логопедические занятия для детей в Москве</h2>
+                <p>Профессиональный логопед с 10-летним опытом работы предлагает комплексную помощь детям с речевыми нарушениями. Специализируемся на коррекции ЗРР (задержка речевого развития), ОНР (общее недоразвитие речи), алалии, дислалии и других нарушений речи у детей дошкольного и младшего школьного возраста.</p>
+                
+                <h3>Коррекция речевых нарушений у детей</h3>
+                <p>Почему родители выбирают наши логопедические занятия? Мы используем современные игровые методики, которые делают процесс обучения интересным и эффективным для ребенка. Индивидуальный подход к каждому малышу позволяет достичь максимальных результатов в кратчайшие сроки. Работаем с детьми от 3 до 10 лет, помогая им преодолеть речевые трудности и подготовиться к школе.</p>
+                
+                <h3>Специализация на сложных нарушениях речи</h3>
+                <p>Наши услуги включают диагностику речевого развития, постановку и автоматизацию звуков, развитие фонематического слуха, расширение словарного запаса, коррекцию грамматического строя речи. Особое внимание уделяем работе с сложными нарушениями: алалия, ОНР, ЗРР. Проводим как индивидуальные, так и групповые занятия в игровом формате.</p>
+                
+                <h3>Профессиональная логопедическая помощь</h3>
+                <p>Обращайтесь за профессиональной логопедической помощью для вашего ребенка. Ранняя коррекция речевых нарушений - залог успешного развития и обучения в школе. Консультация и диагностика помогут определить индивидуальную программу занятий для достижения наилучших результатов.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Как Связаться</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Телефон</h3>
+                            <p>+7 (495) 987-65-43</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>logoped.moscow@mail.ru</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Адрес</h3>
+                            <p>г. Москва, ул. Профсоюзная, д. 42, кабинет 15</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Режим работы</h3>
+                            <p>Пн-Пт: 9:00-19:00<br>Сб: 10:00-16:00<br>Вс: по записи</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Образование</h3>
+                            <p>МПГУ, дефектологический факультет<br>Повышение квалификации: нейрологопедия</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Интерактивная карта</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="logotip.png" alt="Логотип" class="footer-logo">
+                    <p>Профессиональная логопедическая помощь детям</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="#services">Веб-разработка</a></li>
+                        <li><a href="#services">Мобильные приложения</a></li>
+                        <li><a href="#services">Цифровой маркетинг</a></li>
+                        <li><a href="#services">SEO продвижение</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Компания</h4>
+                    <ul>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@yourbrand.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Примерная, д. 123</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Детский логопед. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
